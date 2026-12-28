@@ -1,0 +1,543 @@
+# What can be decided for looks. The layout is described in the root repository, cds/docs/LAYOUT.md.
+contract = 1
+category = "look"
+shape = "fields"
+about = "The visual base other categories build on: colour roles, type, surface corners and borders, depth, and spacing."
+
+[[group]]
+id = "essence"
+about = "What makes a look recognisable in a glance, before measuring any token. Filling only these three gives a usable entry."
+
+[[group]]
+id = "colour"
+about = "Pre-attentive visual anchor: optional brand link, polarity, colour roles, and text contrast."
+
+[[group]]
+id = "type"
+about = "Letterform voice, scale, weights, leading, and display tracking."
+
+[[group]]
+id = "surface"
+about = "Corner rounding, border strokes, and subtle ground pattern."
+
+[[group]]
+id = "depth"
+about = "How elevated layers separate from the ground."
+
+[[group]]
+id = "space"
+about = "Spacing base unit and scale step."
+
+# ---- Group 1: essence ----
+
+[[field]]
+id = "character"
+group = "essence"
+about = "The few visual adjectives that fit this look, the strongest first (for example austere, crisp, technical, warm)."
+type = "list"
+identity = true
+check = "model"
+source = ["pre-attentive", "swiss-style"]
+
+[[field]]
+id = "signature"
+group = "essence"
+about = "The one visual trait by which a person recognises this look among a hundred others (for example hairline frames with a single emerald accent on deep slate)."
+type = "text"
+identity = true
+check = "model"
+source = ["pre-attentive", "flat-design", "swiss-style"]
+
+[[field]]
+id = "never"
+group = "essence"
+about = "Visual traits, combinations, or surface effects this look must never have (for example drop shadows, cream grounds, or rounded corners)."
+type = "list"
+identity = true
+check = "model"
+source = ["flat-design", "swiss-style"]
+
+# ---- Group 2: colour ----
+
+[[field]]
+id = "brand"
+group = "colour"
+about = "Optional brand entry (cdsb) whose core colours, polarity, and typefaces this look assigns to visual roles. When set, omitted polarity, ground, ink, accent, palette, display-face, body-face, and mono-face inherit directly from brand (typeface fields already as lists); fields set here override or extend them. When cdsb.polarity is substrate, this look must set its own light or dark polarity, ground, and ink."
+type = "ref"
+category = "brand"
+identity = true
+check = "model"
+
+[[field]]
+id = "polarity"
+group = "colour"
+about = "Light or dark ground polarity this level defines (also called colour scheme). A look supporting both puts its default here and the opposite polarity in a sublevel."
+type = "choice"
+identity = false
+check = "code"
+source = ["pre-attentive", "radix-colors", "shadcn-theming"]
+values = [
+  { id = "light", about = "light ground with dark ink" },
+  { id = "dark", about = "dark ground with light ink" },
+]
+
+[[field]]
+id = "ground"
+group = "colour"
+about = "Main background colour of the canvas or page (also called background or canvas); governs simultaneous contrast for every colour placed over it."
+type = "colour"
+identity = false
+check = "code"
+source = ["dtcg", "simultaneous-contrast", "radix-colors", "shadcn-theming", "brand-yml-color"]
+
+[[field]]
+id = "surface"
+group = "colour"
+about = "Elevated or grouped container colour above the ground, for cards and panels (also called card or layer)."
+type = "colour"
+identity = false
+check = "code"
+source = ["radix-colors", "carbon-color", "shadcn-theming"]
+
+[[field]]
+id = "surface-alt"
+group = "colour"
+about = "Secondary or sunken surface colour for alternating rows, sidebars, or inset blocks (also called background-alt or inset)."
+type = "colour"
+identity = false
+check = "code"
+source = ["radix-colors", "carbon-color", "shadcn-theming"]
+
+[[field]]
+id = "ink"
+group = "colour"
+about = "Primary text and foreground colour on ground and surface (also called foreground)."
+type = "colour"
+identity = false
+check = "code"
+source = ["radix-colors", "shadcn-theming", "brand-yml-color"]
+
+[[field]]
+id = "ink-muted"
+group = "colour"
+about = "Secondary text colour for captions, metadata, and subdued labels (also called text-dim or muted-foreground)."
+type = "colour"
+identity = false
+check = "code"
+source = ["radix-colors", "shadcn-theming"]
+
+[[field]]
+id = "accent"
+group = "colour"
+about = "Signature highlight colour driving pre-attentive pop-out for emphasis, primary actions, and focal marks (also called primary)."
+type = "colour"
+identity = true
+check = "code"
+source = ["pre-attentive", "radix-colors", "shadcn-theming", "brand-yml-color"]
+
+[[field]]
+id = "accent-ink"
+group = "colour"
+about = "Text or icon colour placed on top of a solid accent fill (also called on-primary or primary-foreground)."
+type = "colour"
+identity = false
+check = "code"
+source = ["shadcn-theming"]
+
+[[field]]
+id = "border"
+group = "colour"
+about = "Colour for hairline rules, dividers, and container outlines (also called outline)."
+type = "colour"
+identity = false
+check = "code"
+source = ["dtcg", "radix-colors", "shadcn-theming"]
+
+[[field]]
+id = "palette"
+group = "colour"
+about = "Optional ordered list of additional accent or series colours beyond the main accent, for charts, categories, and secondary highlights."
+type = "list"
+identity = false
+check = "code"
+source = ["shadcn-theming", "brand-yml-color"]
+
+[[field]]
+id = "info"
+group = "colour"
+about = "Semantic colour indicating neutral informational notices or callouts."
+type = "colour"
+identity = false
+check = "code"
+source = ["carbon-color", "brand-yml-color"]
+
+[[field]]
+id = "success"
+group = "colour"
+about = "Semantic colour indicating positive state, pass, or completion."
+type = "colour"
+identity = false
+check = "code"
+source = ["carbon-color", "brand-yml-color"]
+
+[[field]]
+id = "warning"
+group = "colour"
+about = "Semantic colour indicating caution or attention."
+type = "colour"
+identity = false
+check = "code"
+source = ["carbon-color", "brand-yml-color"]
+
+[[field]]
+id = "danger"
+group = "colour"
+about = "Semantic colour indicating error or destructive action (also called destructive or error)."
+type = "colour"
+identity = false
+check = "code"
+source = ["carbon-color", "shadcn-theming", "brand-yml-color"]
+
+[[field]]
+id = "contrast-min"
+group = "colour"
+about = "Minimum WCAG relative-luminance contrast ratio for text pairs (ink and ink-muted against ground, surface, and surface-alt, and accent-ink against accent): 4.5 for AA body text, 7.0 for AAA."
+type = "number"
+unit = "ratio"
+min = 1
+max = 21
+identity = false
+check = "code"
+source = ["wcag"]
+
+# ---- Group 3: type ----
+
+[[field]]
+id = "display-face"
+group = "type"
+about = "Ordered fallback list of font family names for headings and display text (also called font-display); anatomy and classification give the look's typographic voice even when sizes match."
+type = "list"
+identity = true
+check = "code"
+source = ["dtcg", "typeface-anatomy", "vox-atypi", "tailwind-theme", "tokens-studio", "brand-yml-typography"]
+
+[[field]]
+id = "body-face"
+group = "type"
+about = "Ordered fallback list of font family names for running body text (also called font-body); letterform proportions and x-height shape reading feel independently of size."
+type = "list"
+identity = true
+check = "code"
+source = ["dtcg", "typeface-anatomy", "vox-atypi", "practical-typography", "tailwind-theme", "tokens-studio", "brand-yml-typography"]
+
+[[field]]
+id = "mono-face"
+group = "type"
+about = "Ordered fallback list of monospace font family names for code, terminals, and tabular figures (also called font-mono)."
+type = "list"
+identity = false
+check = "code"
+source = ["dtcg", "tailwind-theme", "brand-yml-typography"]
+
+[[field]]
+id = "type-base"
+group = "type"
+about = "Base body text size in pixels at standard 96 dpi scale (16 px equals 12 pt in print)."
+type = "number"
+unit = "px"
+min = 1
+identity = false
+check = "code"
+source = ["dtcg", "practical-typography", "utopia-type", "tokens-studio"]
+
+[[field]]
+id = "type-ratio"
+group = "type"
+about = "Modular scale multiplier between consecutive heading steps (for example 1.2 minor third, 1.25 major third, 1.333 perfect fourth)."
+type = "number"
+unit = "ratio"
+min = 1
+identity = false
+check = "code"
+source = ["utopia-type"]
+
+[[field]]
+id = "weight-display"
+group = "type"
+about = "Numeric font weight for headings and display text, from 1 to 1000 (commonly 400 regular for editorial serifs to 800 extra-bold for grotesques)."
+type = "number"
+min = 1
+max = 1000
+identity = false
+check = "code"
+source = ["dtcg", "tailwind-theme", "tokens-studio", "brand-yml-typography"]
+
+[[field]]
+id = "weight-body"
+group = "type"
+about = "Numeric font weight for running body text, from 1 to 1000 (commonly 300 on dark grounds to reduce halation, 400 regular, or 500 medium)."
+type = "number"
+min = 1
+max = 1000
+identity = false
+check = "code"
+source = ["dtcg", "tailwind-theme", "tokens-studio", "brand-yml-typography"]
+
+[[field]]
+id = "line-height"
+group = "type"
+about = "Unitless line-height multiplier for running body text (also called leading)."
+type = "number"
+min = 0
+identity = false
+check = "code"
+source = ["dtcg", "practical-typography", "tailwind-theme", "tokens-studio"]
+
+[[field]]
+id = "line-height-display"
+group = "type"
+about = "Unitless line-height multiplier for large headings and display text."
+type = "number"
+min = 0
+identity = false
+check = "code"
+source = ["dtcg", "tailwind-theme", "tokens-studio"]
+
+[[field]]
+id = "tracking-display"
+group = "type"
+about = "Letter-spacing adjustment for headings and display text in em units (negative tightens large display type)."
+type = "number"
+unit = "em"
+identity = false
+check = "code"
+source = ["tailwind-theme", "tokens-studio"]
+
+# ---- Group 4: surface ----
+
+[[field]]
+id = "radius"
+group = "surface"
+about = "Standard corner radius in pixels for cards and containers; 0 means sharp square corners."
+type = "number"
+unit = "px"
+min = 0
+identity = true
+check = "code"
+source = ["dtcg", "css-backgrounds", "tailwind-theme", "shadcn-theming", "tokens-studio"]
+
+[[field]]
+id = "border-width"
+group = "surface"
+about = "Default stroke thickness in pixels for rules, dividers, and container outlines; 0 means borderless."
+type = "number"
+unit = "px"
+min = 0
+identity = true
+check = "code"
+source = ["dtcg", "css-backgrounds", "tokens-studio"]
+
+[[field]]
+id = "border-style"
+group = "surface"
+about = "Default line style for borders and dividers (also called strokeStyle). Leave unset, or list in clear in a sublevel, when border-width is 0."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["dtcg", "css-backgrounds"]
+values = [
+  { id = "solid", about = "continuous unbroken line" },
+  { id = "dashed", about = "evenly spaced dashes" },
+  { id = "dotted", about = "evenly spaced dots" },
+]
+
+[[field]]
+id = "pattern"
+group = "surface"
+about = "Subtle repeating surface pattern tiled over grounds or panels."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["css-backgrounds"]
+values = [
+  { id = "none", about = "plain ground with no repeating pattern" },
+  { id = "dots", about = "subtle dot matrix over the ground" },
+  { id = "grid", about = "fine orthogonal grid lines over the ground" },
+  { id = "lines", about = "fine repeating lines over the ground" },
+]
+
+# ---- Group 5: depth ----
+
+[[field]]
+id = "elevation"
+group = "depth"
+about = "Primary mechanism used to separate stacked surfaces from the ground."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["fluent-elevation", "carbon-color", "flat-design"]
+values = [
+  { id = "flat", about = "no shadow, border, or surface tint; separation by whitespace and alignment on the ground plane" },
+  { id = "hairline", about = "thin outline border separates layers without shadow" },
+  { id = "tonal", about = "distinct surface colour steps separate layers without shadow or border" },
+  { id = "soft-shadow", about = "diffused ambient drop shadow lifts surfaces above the ground" },
+  { id = "hard-shadow", about = "unblurred solid offset shadow creates crisp graphic lift" },
+  { id = "glow", about = "coloured radial glow around dark elevated surfaces" },
+  { id = "translucent", about = "semi-transparent surface with background blur" },
+]
+
+[[field]]
+id = "shadow"
+group = "depth"
+about = "Renderer-neutral shadow specification for elevated surfaces when elevation uses shadows or glow: comma-separated layers in px using CSS box-shadow layer syntax (<offset-x> <offset-y> [blur] [spread] <color> [inset])."
+type = "text"
+identity = false
+check = "code"
+source = ["dtcg", "css-backgrounds", "tailwind-theme", "tokens-studio"]
+
+# ---- Group 6: space ----
+
+[[field]]
+id = "space-base"
+group = "space"
+about = "Base spacing unit in pixels from which padding and gap steps are built (commonly 4 px or 8 px)."
+type = "number"
+unit = "px"
+min = 1
+identity = false
+check = "code"
+source = ["dtcg", "utopia-space", "tailwind-theme", "tokens-studio"]
+
+[[field]]
+id = "space-steps"
+group = "space"
+about = "Ordered list of numeric multipliers of space-base defining the spacing scale (for example [0.5, 0.75, 1, 1.5, 2, 3, 4, 6]); leave unset for uniform integer multiples of space-base."
+type = "list"
+identity = false
+check = "code"
+source = ["utopia-space"]
+
+# ---- Sources ----
+
+[[source]]
+id = "dtcg"
+title = "Design Tokens Format Module 2025.10"
+url = "https://www.designtokens.org/TR/2025.10/format/"
+about = "Standard token types: color, dimension (px or rem), fontFamily, fontWeight, strokeStyle, border, shadow, and typography."
+
+[[source]]
+id = "wcag"
+title = "Web Content Accessibility Guidelines (WCAG) 2.2"
+url = "https://www.w3.org/TR/WCAG22/"
+about = "Success Criteria 1.4.3 (Contrast Minimum, 4.5:1) and 1.4.6 (Contrast Enhanced, 7:1) for text contrast ratios."
+
+[[source]]
+id = "pre-attentive"
+title = "Pre-attentive processing — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Pre-attentive_processing"
+about = "Rapid subconscious figure-ground segmentation via light/dark polarity, boundary contrast, edges, and colour salience."
+
+[[source]]
+id = "simultaneous-contrast"
+title = "Contrast effect (Simultaneous contrast) — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Simultaneous_contrast"
+about = "How adjacent ground and surrounding hues alter the perceived lightness and warmth of an identical colour."
+
+[[source]]
+id = "typeface-anatomy"
+title = "Typeface anatomy — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Typeface_anatomy"
+about = "Stroke contrast, x-height, counters, and terminals that give two same-sized fonts distinct visual voices."
+
+[[source]]
+id = "vox-atypi"
+title = "Vox-ATypI classification — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Vox-ATypI_classification"
+about = "Structural typeface families (Garalde, Transitional, Didone, Grotesque, Geometric, Humanist) behind typographic recognition."
+
+[[source]]
+id = "swiss-style"
+title = "International Typographic Style — Wikipedia"
+url = "https://en.wikipedia.org/wiki/International_Typographic_Style"
+about = "Characteristic hallmarks: asymmetric layouts, mathematical grids, sans-serif typefaces (Akzidenz-Grotesk, Univers, Helvetica), flush-left/ragged-right text, and delivering content over embellishment."
+
+[[source]]
+id = "flat-design"
+title = "Flat design — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Flat_design"
+about = "Minimalist style using simple elements, typography, and flat colours contrasted with skeuomorphism and rich design."
+
+[[source]]
+id = "radix-colors"
+title = "Understanding the scale — Radix Colors"
+url = "https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale"
+about = "Semantic colour roles across light and dark grounds: app background, subtle surfaces, borders, solid accents, muted and high-contrast text."
+
+[[source]]
+id = "carbon-color"
+title = "Color — Carbon Design System"
+url = "https://carbondesignsystem.com/elements/color/tokens/"
+about = "Contextual layer colour steps ($layer-01..03) and semantic support tokens ($support-success, $support-warning, $support-error)."
+
+[[source]]
+id = "shadcn-theming"
+title = "Theming — shadcn/ui"
+url = "https://ui.shadcn.com/docs/theming"
+about = "Semantic CSS theme variable pairs (background/foreground, card, muted, primary/primary-foreground, accent/accent-foreground, destructive, border, chart series), radius, and light/dark polarity."
+
+[[source]]
+id = "practical-typography"
+title = "Summary of key rules — Butterick's Practical Typography"
+url = "https://practicaltypography.com/summary-of-key-rules.html"
+about = "Body text fundamentals: font choice, size, and line spacing."
+
+[[source]]
+id = "utopia-type"
+title = "Fluid type scale calculator — Utopia"
+url = "https://utopia.fyi/type/calculator/"
+about = "Base text size and modular type scale multipliers (minor third, major third, perfect fourth, and related ratios)."
+
+[[source]]
+id = "utopia-space"
+title = "Fluid space calculator — Utopia"
+url = "https://utopia.fyi/space/calculator/"
+about = "Proportional spacing base values and explicit t-shirt scale multipliers."
+
+[[source]]
+id = "tailwind-theme"
+title = "Theme variables — Tailwind CSS"
+url = "https://tailwindcss.com/docs/theme"
+about = "Practical theme namespaces: fonts, text sizes, weights, tracking, leading, spacing, radii, and shadows."
+
+[[source]]
+id = "tokens-studio"
+title = "Token Types — Tokens Studio"
+url = "https://docs.tokens.studio/manage-tokens/token-types"
+about = "Design tool token controls for colour, border, radius, spacing, shadow, and typography."
+
+[[source]]
+id = "css-backgrounds"
+title = "CSS Backgrounds and Borders Module Level 3"
+url = "https://www.w3.org/TR/css-backgrounds-3/"
+about = "Standards for repeating background images, border widths and styles, border radii, and box-shadow syntax."
+
+[[source]]
+id = "brand-yml-color"
+title = "brand.yml: Color"
+url = "https://posit-dev.github.io/brand-yml/brand/color.html"
+about = "Named colour palette and semantic theme roles (foreground, background, primary, success, warning, danger, light, dark)."
+
+[[source]]
+id = "brand-yml-typography"
+title = "brand.yml: Typography"
+url = "https://posit-dev.github.io/brand-yml/brand/typography.html"
+about = "Core typeface roles for base, headings, and monospace text."
+
+[[source]]
+id = "fluent-elevation"
+title = "Elevation — Fluent 2 Design System"
+url = "https://fluent2.microsoft.design/elevation"
+about = "Z-axis surface separation via shadows, outline strokes, and luminosity adjustments on coloured surfaces."
