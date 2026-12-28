@@ -120,11 +120,11 @@ source = ["radix-colors", "shadcn-theming", "brand-yml-color"]
 [[field]]
 id = "ink-muted"
 group = "colour"
-about = "Secondary text colour for captions, metadata, and subdued labels (also called text-dim or muted-foreground)."
+about = "Secondary text colour for captions, metadata, and subdued labels (also called text-dim or muted-foreground); keep at or above contrast-min across ground, surface, and selection washes whenever it carries readable text."
 type = "colour"
 identity = false
 check = "code"
-source = ["radix-colors", "shadcn-theming"]
+source = ["radix-colors", "shadcn-theming", "fleet-tokens", "wegoplace-tokens"]
 
 [[field]]
 id = "accent"
@@ -160,7 +160,7 @@ about = "Optional ordered list of additional accent or series colours beyond the
 type = "list"
 identity = false
 check = "code"
-source = ["shadcn-theming", "brand-yml-color"]
+source = ["shadcn-theming", "brand-yml-color", "wegoplace-tokens"]
 
 [[field]]
 id = "info"
@@ -192,23 +192,23 @@ source = ["carbon-color", "brand-yml-color"]
 [[field]]
 id = "danger"
 group = "colour"
-about = "Semantic colour indicating error or destructive action (also called destructive or error)."
+about = "Semantic colour indicating error or destructive action (also called destructive or error); keep perceptually distinct from accent and success in OKLab lightness/hue and under colour-vision deficiency so errors never blend with primary actions."
 type = "colour"
 identity = false
 check = "code"
-source = ["carbon-color", "shadcn-theming", "brand-yml-color"]
+source = ["carbon-color", "shadcn-theming", "brand-yml-color", "machado-cvd", "oklab"]
 
 [[field]]
 id = "contrast-min"
 group = "colour"
-about = "Minimum WCAG relative-luminance contrast ratio for text pairs (ink and ink-muted against ground, surface, and surface-alt, and accent-ink against accent): 4.5 for AA body text, 7.0 for AAA."
+about = "Minimum WCAG relative-luminance contrast ratio for text pairs (ink and ink-muted against ground, surface, surface-alt, and selection washes; accent-ink against accent; semantic inks against their surfaces and washes): 4.5 for AA body text, 7.0 for AAA."
 type = "number"
 unit = "ratio"
 min = 1
 max = 21
 identity = false
 check = "code"
-source = ["wcag"]
+source = ["wcag", "fleet-tokens", "wegoplace-tokens"]
 
 # ---- Group 3: type ----
 
@@ -253,13 +253,23 @@ source = ["dtcg", "practical-typography", "utopia-type", "tokens-studio"]
 [[field]]
 id = "type-ratio"
 group = "type"
-about = "Modular scale multiplier between consecutive heading steps (for example 1.2 minor third, 1.25 major third, 1.333 perfect fourth)."
+about = "Modular scale multiplier between consecutive heading steps (for example 1.2 minor third, 1.25 major third, 1.333 perfect fourth); leave unset when using explicit type-steps."
 type = "number"
 unit = "ratio"
 min = 1
 identity = false
 check = "code"
 source = ["utopia-type"]
+
+[[field]]
+id = "type-steps"
+group = "type"
+about = "Ordered list of explicit pixel font sizes when a look uses fixed stops (for example [12, 14, 16, 20, 28]) instead of a uniform type-ratio; leave unset when heading steps multiply from type-base and type-ratio."
+type = "list"
+unit = "px"
+identity = false
+check = "code"
+source = ["fleet-tokens", "wegoplace-tokens", "tailwind-theme"]
 
 [[field]]
 id = "weight-display"
@@ -384,7 +394,7 @@ values = [
   { id = "hairline", about = "thin outline border separates layers without shadow" },
   { id = "tonal", about = "distinct surface colour steps separate layers without shadow or border" },
   { id = "soft-shadow", about = "diffused ambient drop shadow lifts surfaces above the ground" },
-  { id = "hard-shadow", about = "unblurred solid offset shadow creates crisp graphic lift" },
+  { id = "hard-shadow", about = "unblurred solid offset shadow or bottom lip creates crisp graphic lift" },
   { id = "glow", about = "coloured radial glow around dark elevated surfaces" },
   { id = "translucent", about = "semi-transparent surface with background blur" },
 ]
@@ -541,3 +551,27 @@ id = "fluent-elevation"
 title = "Elevation — Fluent 2 Design System"
 url = "https://fluent2.microsoft.design/elevation"
 about = "Z-axis surface separation via shadows, outline strokes, and luminosity adjustments on coloured surfaces."
+
+[[source]]
+id = "fleet-tokens"
+title = "Fleet Design System tokens (Imaginative Prompting, MIT, Copyright (c) 2026 Imaginative Prompting)"
+url = "https://github.com/Imaginative-Prompting/fleet"
+about = "Dual-polarity dark/light tokens, 4.6:1 lifted muted ink, semantic spacing jobs, size-matched corner radii, and discrete 12/14/16/20/28 px type scale."
+
+[[source]]
+id = "wegoplace-tokens"
+title = "WeGoPlace Design System tokens and checks (NeedWright LLC, MIT, Copyright (c) 2026 NeedWright LLC)"
+url = "https://github.com/Imaginative-Prompting/wegoplace"
+about = "4.8:1-5.0:1 wash-checked positive/negative colours, 20-colour colourblind-safe categorical palette with polarity registers, banning sub-4.5 faint ink on readable labels, and banning opacity < 1 on disabled controls."
+
+[[source]]
+id = "machado-cvd"
+title = "Machado, Oliveira & Fernandes (2009) — A Physiologically-based Model for Simulation of Color Vision Deficiency"
+url = "https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html"
+about = "Severity-1.0 protanopia, deuteranopia, and tritanopia linear-sRGB simulation matrices for checking palette separation."
+
+[[source]]
+id = "oklab"
+title = "OKLab perceptual colour space (Björn Ottosson)"
+url = "https://bottosson.github.io/posts/oklab/"
+about = "Perceptually uniform lightness and hue space for colour mixing and measuring hue/state separation."
