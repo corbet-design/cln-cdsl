@@ -1,0 +1,55 @@
+# What counts when no entry, no style and no word sets a field. An entry changes any of it.
+contract = 1
+
+[look]
+polarity = "light"
+ground = "#ffffff"
+surface = "#f8fafc"
+surface-alt = "#f1f5f9"
+ink = "#0f172a"
+ink-muted = "#475569"
+accent = "#1d4ed8"
+accent-ink = "#ffffff"
+border = "#64748b"
+# Told apart by people with every kind of colour vision, and each at least 3 to 1 on the ground.
+palette = ["#2563eb", "#d97706", "#115e59", "#581c87"]
+info = "#0369a1"
+success = "#0f766e"
+warning = "#b45309"
+danger = "#7f1d1d"
+contrast-min = 4.5
+
+display-face = ["Noto Sans", "sans-serif"]
+body-face = ["Noto Sans", "sans-serif"]
+mono-face = ["Noto Sans Mono", "monospace"]
+type-base = 16
+type-ratio = 1.25
+weight-display = 700
+weight-body = 400
+line-height = 1.45
+line-height-display = 1.2
+tracking-display = 0
+
+radius = 4
+border-width = 1
+border-style = "solid"
+pattern = "none"
+elevation = "hairline"
+space-base = 8
+space-steps = [0.5, 1, 1.5, 2, 3, 4, 6]
+
+# Only what differs on a dark ground.
+[dark.look]
+ground = "#0f172a"
+surface = "#1e293b"
+surface-alt = "#172033"
+ink = "#f8fafc"
+ink-muted = "#94a3b8"
+accent = "#38bdf8"
+accent-ink = "#0f172a"
+border = "#7c8ba1"
+palette = ["#3ca6e0", "#eeda38", "#f6ac18", "#ba6892"]
+info = "#7dd3fc"
+success = "#2dd4bf"
+warning = "#fbbf24"
+danger = "#f87171"
