@@ -18,6 +18,7 @@
 | [guide.md](guide.md) | how to describe one well |
 | [entries/](entries/README.md) | one folder per look (`entry.toml`, `words.md`, `examples/`; nested folders are sublevels). None yet: names and content are the project owner's |
 | [shared/](shared/README.md) | shared modifiers combined with any entry. None yet |
+| [fonts/](fonts) | the shelf: the files of the fonts that looks and brands name, one folder per family, free fonts only |
 
 `cds check .` checks this repository; `cds` comes from <https://git.corbet.ch/corbet-design/cln-cds>.
 

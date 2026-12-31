@@ -1,4 +1,5 @@
 # What this clean repository allows and what stays empty here.
-folders = [".", "LICENSES"]
-types = ["json", "md", "toml", "txt"]
+# The families of the shelf are named one by one: a font that is not free, should one ever lie there, does not go out.
+folders = [".", "LICENSES", "fonts/archivo", "fonts/jetbrains-mono", "fonts/liberation-sans", "fonts/noto-sans", "fonts/noto-sans-mono", "fonts/noto-serif"]
+types = ["json", "md", "toml", "ttf", "txt"]
 works = ["entries", "shared"]

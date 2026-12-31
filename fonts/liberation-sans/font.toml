@@ -1,0 +1,16 @@
+contract = 1
+family = "Liberation Sans"
+licence = "OFL-1.1-RFN"
+source = "https://github.com/liberationfonts/liberation-fonts"
+licence-file = "OFL.txt"
+stands-for = ["Arial", "Helvetica"]
+
+[[face]]
+file = "LiberationSans-Regular.ttf"
+weight = 400
+style = "normal"
+
+[[face]]
+file = "LiberationSans-Bold.ttf"
+weight = 700
+style = "normal"

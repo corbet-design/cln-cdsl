@@ -1,0 +1,15 @@
+contract = 1
+family = "JetBrains Mono"
+licence = "OFL-1.1"
+source = "https://github.com/JetBrains/JetBrainsMono"
+licence-file = "OFL.txt"
+
+[[face]]
+file = "JetBrainsMono-Regular.ttf"
+weight = 400
+style = "normal"
+
+[[face]]
+file = "JetBrainsMono-Bold.ttf"
+weight = 700
+style = "normal"

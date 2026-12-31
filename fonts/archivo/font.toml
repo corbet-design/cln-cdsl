@@ -1,0 +1,30 @@
+contract = 1
+family = "Archivo"
+licence = "OFL-1.1"
+source = "https://github.com/Omnibus-Type/Archivo"
+licence-file = "OFL.txt"
+
+[[face]]
+file = "Archivo-Light.ttf"
+weight = 300
+style = "normal"
+
+[[face]]
+file = "Archivo-Regular.ttf"
+weight = 400
+style = "normal"
+
+[[face]]
+file = "Archivo-SemiBold.ttf"
+weight = 600
+style = "normal"
+
+[[face]]
+file = "Archivo-Bold.ttf"
+weight = 700
+style = "normal"
+
+[[face]]
+file = "Archivo-Italic.ttf"
+weight = 400
+style = "italic"

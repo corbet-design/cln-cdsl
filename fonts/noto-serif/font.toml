@@ -1,0 +1,21 @@
+contract = 1
+family = "Noto Serif"
+licence = "OFL-1.1"
+source = "https://github.com/notofonts/latin-greek-cyrillic"
+licence-file = "OFL.txt"
+stands-for = ["serif", "ui-serif"]
+
+[[face]]
+file = "NotoSerif-Regular.ttf"
+weight = 400
+style = "normal"
+
+[[face]]
+file = "NotoSerif-Bold.ttf"
+weight = 700
+style = "normal"
+
+[[face]]
+file = "NotoSerif-Italic.ttf"
+weight = 400
+style = "italic"
