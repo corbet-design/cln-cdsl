@@ -127,6 +127,15 @@ check = "code"
 source = ["radix-colors", "shadcn-theming", "fleet-tokens", "wegoplace-tokens"]
 
 [[field]]
+id = "ink-faint"
+group = "colour"
+about = "The faintest ink, for marks that stay in the background and that nobody has to read, such as ghost numerals, empty boxes and lines behind a chart (also called subtle or placeholder); never the colour of words, since it may lie below contrast-min. Unset, border stands for it."
+type = "colour"
+identity = false
+check = "code"
+source = ["radix-colors", "fleet-tokens"]
+
+[[field]]
 id = "accent"
 group = "colour"
 about = "Signature highlight colour driving pre-attentive pop-out for emphasis, primary actions, and focal marks (also called primary)."
