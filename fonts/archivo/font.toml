@@ -15,6 +15,11 @@ weight = 400
 style = "normal"
 
 [[face]]
+file = "Archivo-Medium.ttf"
+weight = 500
+style = "normal"
+
+[[face]]
 file = "Archivo-SemiBold.ttf"
 weight = 600
 style = "normal"
